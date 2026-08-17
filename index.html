@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Флёр — цветочная мастерская</title>
+<meta name="description" content="Букеты из свежих сезонных цветов. Собираем вручную, доставляем по городу за два часа.">
+<style>
+  :root {
+    --bg: #fdfaf6;
+    --surface: #ffffff;
+    --fg: #22201c;
+    --muted: #6f6a61;
+    --accent: #b0442f;
+    --accent-soft: #f6e7e1;
+    --green: #3f5c46;
+    --border: #eae3d8;
+    --shadow: 0 1px 2px rgba(34,32,28,.05), 0 8px 24px -12px rgba(34,32,28,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17161a;
+      --surface: #1f1e23;
+      --fg: #f2efea;
+      --muted: #a29d95;
+      --accent: #e0846a;
+      --accent-soft: #2d2422;
+      --green: #8fae95;
+      --border: #322f37;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .logo { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+
+  .wrap { width: 100%; max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; gap: 1.5rem; padding: 1rem 0; }
+  .logo {
+    font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase;
+    text-decoration: none; margin-right: auto;
+  }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 1.5rem; font-size: .9rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  @media (max-width: 620px) { nav { display: none; } }
+
+  .btn {
+    display: inline-block;
+    padding: .8rem 1.6rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: .95rem;
+    border: 1px solid var(--accent);
+    cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--fg); border-color: var(--border); }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding: 4.5rem 0 4rem; }
+  .eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 1.25rem; }
+  .hero p { font-size: 1.08rem; color: var(--muted); margin: 0 0 2rem; max-width: 34rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .hero-art {
+    aspect-ratio: 4 / 5;
+    border-radius: 200px 200px 16px 16px;
+    background: linear-gradient(165deg, var(--accent-soft), color-mix(in srgb, var(--green) 18%, var(--bg)));
+    display: grid; place-items: center;
+    overflow: hidden;
+  }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding: 3rem 0; gap: 2rem; }
+    .hero-art { order: -1; aspect-ratio: 3 / 2; border-radius: 16px; }
+  }
+
+  /* sections */
+  section { padding: 4rem 0; }
+  .head { max-width: 36rem; margin-bottom: 2.5rem; }
+  .head h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 .75rem; }
+  .head p { color: var(--muted); margin: 0; }
+
+  /* bouquets */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+  }
+  .card .art { aspect-ratio: 1; display: grid; place-items: center; }
+  .card .body { padding: 1.25rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+  .card h3 { margin: 0; font-size: 1.15rem; }
+  .card .desc { color: var(--muted); font-size: .9rem; margin: 0; flex: 1; }
+  .price { color: var(--accent); font-size: 1.05rem; margin-top: .5rem; }
+
+  /* steps */
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; }
+  .step h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .step p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .step::before {
+    counter-increment: s; content: counter(s);
+    display: grid; place-items: center;
+    width: 2.4rem; height: 2.4rem; margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-family: Georgia, serif; font-size: 1.1rem;
+  }
+
+  /* about */
+  .about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .about-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; }
+  .stat .n { font-family: Georgia, serif; font-size: 2.4rem; color: var(--green); line-height: 1; }
+  .stat p { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
+
+  /* contacts */
+  .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 780px) { .contacts { grid-template-columns: 1fr; gap: 2rem; } }
+  dl { margin: 0; display: grid; gap: 1.25rem; }
+  dt { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+  dd { margin: 0; font-size: 1.05rem; }
+  dd a { text-decoration: none; }
+  dd a:hover { color: var(--accent); }
+
+  form { display: grid; gap: .9rem; }
+  label { display: grid; gap: .35rem; font-size: .85rem; color: var(--muted); }
+  input, textarea {
+    font: inherit; font-size: .95rem;
+    padding: .75rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  textarea { resize: vertical; min-height: 5.5rem; }
+  .note { font-size: .82rem; color: var(--muted); margin: 0; }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 0; font-size: .875rem; color: var(--muted); }
+  .foot { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- reusable flower art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bouquet" viewBox="0 0 200 200">
+    <g stroke="currentColor" stroke-width="2.5" fill="none" opacity=".55">
+      <path d="M100 190 C100 150 100 120 100 96"/>
+      <path d="M100 150 C80 138 68 122 62 104"/>
+      <path d="M100 150 C120 138 132 122 138 104"/>
+      <path d="M100 168 C86 162 76 152 70 140"/>
+      <path d="M100 168 C114 162 124 152 130 140"/>
+    </g>
+    <g class="petals">
+      <circle cx="100" cy="76" r="21"/>
+      <circle cx="60" cy="96" r="16"/>
+      <circle cx="140" cy="96" r="16"/>
+      <circle cx="76" cy="56" r="12"/>
+      <circle cx="124" cy="56" r="12"/>
+    </g>
+    <g fill="var(--bg)" opacity=".75">
+      <circle cx="100" cy="76" r="6"/>
+      <circle cx="60" cy="96" r="4.5"/>
+      <circle cx="140" cy="96" r="4.5"/>
+    </g>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">Флё<span>р</span></a>
+    <nav>
+      <a href="#bouquets">Букеты</a>
+      <a href="#how">Доставка</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn" href="#contacts">Заказать</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Цветочная мастерская</p>
+        <h1>Букеты, которые говорят за вас</h1>
+        <p>Собираем композиции вручную из свежих сезонных цветов — привозим в день заказа за два часа по городу. Без готовых шаблонов: каждый букет придумываем под повод.</p>
+        <div class="cta">
+          <a class="btn" href="#bouquets">Смотреть букеты</a>
+          <a class="btn ghost" href="#how">Как заказать</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 200 200" style="width:78%;color:var(--green)" role="img" aria-label="Иллюстрация букета">
+          <use href="#bouquet" style="--f:1"/>
+          <style>.petals circle { fill: var(--accent); opacity: .8 }</style>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="bouquets">
+    <div class="wrap">
+      <div class="head">
+        <h2>Наши букеты</h2>
+        <p>Четыре постоянных композиции — состав меняется вместе с сезоном, поэтому цветы всегда свежие.</p>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="art" style="background:#f7e9e4;color:#3f5c46">
+            <svg viewBox="0 0 200 200" style="width:70%"><use href="#bouquet"/>
+              <style>.petals circle{fill:#d96b8a;opacity:.85}</style>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Утро</h3>
+            <p class="desc">Пионовидные розы, эустома и эвкалипт. Мягкий букет для тёплого повода.</p>
+            <p class="price">от 3 200 ₽</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art" style="background:#eef1e6;color:#3f5c46">
+            <svg viewBox="0 0 200 200" style="width:70%"><use href="#bouquet"/>
+              <style>.petals circle{fill:#e0a63c;opacity:.85}</style>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Поле</h3>
+            <p class="desc">Ромашка, лаванда и злаки. Простая полевая композиция без упаковки.</p>
+            <p class="price">от 2 400 ₽</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art" style="background:#f0e8f2;color:#4a3f5c">
+            <svg viewBox="0 0 200 200" style="width:70%"><use href="#bouquet"/>
+              <style>.petals circle{fill:#8b6bb1;opacity:.85}</style>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Вечер</h3>
+            <p class="desc">Ирисы, гортензия и матиола. Глубокие оттенки для особенного дня.</p>
+            <p class="price">от 4 100 ₽</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art" style="background:#fbeee0;color:#3f5c46">
+            <svg viewBox="0 0 200 200" style="width:70%"><use href="#bouquet"/>
+              <style>.petals circle{fill:#d9603f;opacity:.85}</style>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Праздник</h3>
+            <p class="desc">Крупный букет из роз, гвоздик и зелени. Собираем на 25–45 стеблей.</p>
+            <p class="price">от 5 600 ₽</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="about">
+    <div class="wrap">
+      <div class="head">
+        <h2>Как это работает</h2>
+        <p>От заявки до вручения — обычно около двух часов.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Оставляете заявку</h3>
+          <p>Пишете повод, бюджет и время доставки. Отвечаем в течение 15 минут.</p>
+        </div>
+        <div class="step">
+          <h3>Согласуем букет</h3>
+          <p>Флорист предлагает состав и присылает фото готовой композиции.</p>
+        </div>
+        <div class="step">
+          <h3>Собираем вручную</h3>
+          <p>Берём цветы с утренней поставки, упаковываем в крафт или ленту.</p>
+        </div>
+        <div class="step">
+          <h3>Привозим</h3>
+          <p>Курьер доставляет по городу в оговорённый интервал и присылает фото вручения.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="head">
+        <h2>О мастерской</h2>
+        <p>Небольшая студия из трёх флористов. Работаем с локальными поставщиками и не держим склад — то, что не ушло за день, отдаём в кофейни по соседству.</p>
+      </div>
+      <div class="about-inner">
+        <div class="stat"><div class="n">7</div><p>лет собираем букеты</p></div>
+        <div class="stat"><div class="n">2 ч</div><p>средний срок доставки</p></div>
+        <div class="stat"><div class="n">4 800</div><p>букетов за прошлый год</p></div>
+        <div class="stat"><div class="n">100%</div><p>цветы с утренней поставки</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="about">
+    <div class="wrap">
+      <div class="head">
+        <h2>Заказать букет</h2>
+        <p>Оставьте заявку или позвоните — подберём композицию под повод и бюджет.</p>
+      </div>
+      <div class="contacts">
+        <dl>
+          <div>
+            <dt>Телефон</dt>
+            <dd><a href="tel:+70000000000">+7 000 000-00-00</a></dd>
+          </div>
+          <div>
+            <dt>Почта</dt>
+            <dd><a href="mailto:hello@example.com">hello@example.com</a></dd>
+          </div>
+          <div>
+            <dt>Мастерская</dt>
+            <dd>ул. Примерная, 1<br>ежедневно 9:00 – 21:00</dd>
+          </div>
+          <div>
+            <dt>Доставка</dt>
+            <dd>по городу — 400 ₽<br>от 5 000 ₽ — бесплатно</dd>
+          </div>
+        </dl>
+
+        <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('ok').hidden = false;">
+          <label>Ваше имя
+            <input name="name" type="text" required placeholder="Как к вам обращаться">
+          </label>
+          <label>Телефон
+            <input name="phone" type="tel" required placeholder="+7 ...">
+          </label>
+          <label>Повод и пожелания
+            <textarea name="note" placeholder="День рождения, бюджет до 4 000 ₽, любит белые цветы"></textarea>
+          </label>
+          <button class="btn" type="submit">Отправить заявку</button>
+          <p class="note" id="ok" hidden>Спасибо! Это учебная страница — заявка никуда не отправляется.</p>
+          <p class="note">Нажимая кнопку, вы соглашаетесь на обработку данных.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Флёр — цветочная мастерская</span>
+    <span>Учебный проект курса vibe-coding. Компания и контакты вымышленные.</span>
+  </div>
+</footer>
+
+</body>
+</html>
